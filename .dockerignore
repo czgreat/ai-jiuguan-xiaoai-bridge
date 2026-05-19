@@ -1,0 +1,8 @@
+node_modules
+npm-debug.log*
+.env
+runtime
+logs
+android-shell
+*.apk
+*.aab

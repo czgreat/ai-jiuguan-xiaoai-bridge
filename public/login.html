@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>酒馆跑团桥 · 后台登录</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body class="login-page">
+    <main class="login-shell">
+      <section class="login-card glass">
+        <div class="eyebrow">Admin Console</div>
+        <h1>后台登录</h1>
+        <p>登录只保护服务端后台。投影仪 APK 和 <code>/display</code> 继续免登录直连内网显示服务。</p>
+        <form id="login-form" class="login-form">
+          <label class="field">
+            <span>用户</span>
+            <input id="login-username" type="text" autocomplete="username" value="admin">
+          </label>
+          <label class="field">
+            <span>密码</span>
+            <input id="login-password" type="password" autocomplete="current-password">
+          </label>
+          <button class="btn" type="submit">登录后台</button>
+        </form>
+        <div class="hint" id="login-status">Use the admin user and password configured in your local .env/runtime config.</div>
+      </section>
+    </main>
+    <script type="module" src="/login.js"></script>
+  </body>
+</html>

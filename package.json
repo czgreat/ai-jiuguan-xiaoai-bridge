@@ -1,0 +1,27 @@
+{
+  "name": "ai-jiuguan-xiaoai-bridge",
+  "version": "0.1.0",
+  "private": false,
+  "type": "module",
+  "description": "Local bridge between SillyTavern-style RPG narration, XiaoAi voice input/output, and a projector-friendly display.",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "ws": "^8.18.3"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/czgreat/ai-jiuguan-xiaoai-bridge.git"
+  },
+  "bugs": {
+    "url": "https://github.com/czgreat/ai-jiuguan-xiaoai-bridge/issues"
+  },
+  "homepage": "https://github.com/czgreat/ai-jiuguan-xiaoai-bridge#readme"
+}

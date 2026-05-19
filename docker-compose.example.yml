@@ -1,0 +1,44 @@
+services:
+  jiuguan-bridge:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      RUNTIME_CONFIG_DIR: /app/runtime/config
+      SESSION_STATE_PATH: /app/runtime/session-state.json
+    ports:
+      - "29121:29121"
+    volumes:
+      - ./runtime:/app/runtime
+
+  xiaoai-ingress:
+    build:
+      context: ./services/xiaoai-ingress
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      BRIDGE_URL: http://jiuguan-bridge:29121/api/voice
+      MI_TOKEN_PATH: /data/.mi.token
+    depends_on:
+      - jiuguan-bridge
+    volumes:
+      - ./runtime/xiaoai-ingress:/data
+      - ./runtime/xiaoai-shared:/runtime
+
+  xiaoai-speaker:
+    build:
+      context: ./services/xiaoai-speaker
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "29122:29122"
+    volumes:
+      - ./runtime/xiaoai-ingress:/data
+      - ./runtime/xiaoai-shared:/runtime

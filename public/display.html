@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>酒馆跑团投影端</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body class="display-page projector-remote-default">
+    <main class="shell display-shell" aria-live="polite">
+      <section class="display-main glass">
+        <div class="display-topbar">
+          <div class="status-line">
+            <div class="badge"><span class="pulse"></span><span id="display-chapter">待机</span></div>
+            <div class="badge"><span id="display-tavern">酒馆检查中</span></div>
+            <div class="badge"><span id="display-theme">自动日夜</span></div>
+          </div>
+          <button class="theme-switch" type="button" data-command="theme" id="display-theme-button">切换日夜</button>
+        </div>
+        <div class="scene-strip">
+          <div>
+            <div class="eyebrow">当前场景</div>
+            <h1 id="display-scene-title">未开始</h1>
+          </div>
+          <div class="scene-copy" id="display-scene-copy">等待“酒馆，开始跑团”</div>
+        </div>
+        <div class="feedback-banner" id="display-feedback" data-stage="idle">
+          <span class="feedback-dot"></span>
+          <span id="display-feedback-text">等待语音或遥控器指令</span>
+        </div>
+        <div class="stream-card-primary">
+          <div class="stream-head">
+            <div>
+              <div class="eyebrow">Live Text Stream</div>
+              <h2>实时文字流</h2>
+            </div>
+            <div class="stream-clock" id="display-clock">--:--</div>
+          </div>
+          <div class="screen-stream" id="display-stream"></div>
+        </div>
+      </section>
+
+      <aside class="display-side glass">
+        <div class="option-grid" id="display-options"></div>
+        <div class="display-status-grid">
+          <div class="mini-card compact-card">
+            <h3>最近识别</h3>
+            <div id="display-voice">等待语音输入</div>
+          </div>
+          <div class="mini-card compact-card">
+            <h3>骰子</h3>
+            <div class="big-result" id="display-dice">-</div>
+          </div>
+        </div>
+        <div class="remote-map mini-card">
+          <h3>遥控器方向</h3>
+          <div class="remote-map-grid">
+            <span>方向键：移动高亮</span>
+            <span>OK：执行当前高亮</span>
+            <span>语音：选 1 / 2 / 3</span>
+            <span>语音：扔 D20</span>
+          </div>
+        </div>
+      </aside>
+    </main>
+    <nav class="remote-bar glass" aria-label="投影仪遥控器操作">
+      <button class="remote-action" type="button" data-tone="option" data-command="option1"><span>选择</span><strong>选项 1</strong></button>
+      <button class="remote-action" type="button" data-tone="option" data-command="option2"><span>选择</span><strong>选项 2</strong></button>
+      <button class="remote-action" type="button" data-tone="option" data-command="option3"><span>选择</span><strong>选项 3</strong></button>
+      <button class="remote-action" type="button" data-command="d20"><span>骰子</span><strong>D20</strong></button>
+      <button class="remote-action" type="button" data-tone="primary" data-command="advance"><span>剧情</span><strong>推进</strong></button>
+      <button class="remote-action" type="button" data-tone="primary" data-command="start"><span>团本</span><strong>开始</strong></button>
+      <button class="remote-action" type="button" data-tone="danger" data-command="undo"><span>回退</span><strong>撤回</strong></button>
+      <button class="remote-action" type="button" data-command="repeat"><span>播报</span><strong>重说</strong></button>
+    </nav>
+    <script type="module" src="/display.js"></script>
+  </body>
+</html>

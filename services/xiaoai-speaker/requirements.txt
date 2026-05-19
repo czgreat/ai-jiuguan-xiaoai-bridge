@@ -1,0 +1,2 @@
+aiohttp==3.11.18
+miservice-fork==2.9.2

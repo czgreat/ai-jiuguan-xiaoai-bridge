@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>酒馆跑团桥</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      <section class="hero">
+        <article class="hero-card glass">
+          <div class="eyebrow">OH2P / XiaoAi / Jiuguan</div>
+          <h1>小爱同学，酒馆，开始跑团</h1>
+          <p>
+            这个面板负责本地编排、局域网酒馆桥接和实时显示分发。你可以在这里模拟语音输入，
+            也可以调整模型、酒馆、小爱、投影仪和跑团预设。
+          </p>
+        </article>
+        <aside class="hero-summary glass">
+          <div class="section-head">
+            <h2>链路状态</h2>
+            <div class="badge"><span class="pulse"></span><span id="session-status">待命</span></div>
+          </div>
+          <div class="stats">
+            <div class="stat-chip">
+              <span>章节</span>
+              <strong id="chapter-text">未开团</strong>
+            </div>
+            <div class="stat-chip">
+              <span>撤回深度</span>
+              <strong id="undo-text">0 步</strong>
+            </div>
+            <div class="stat-chip">
+              <span>酒馆适配</span>
+              <strong id="tavern-status">检查中</strong>
+            </div>
+            <div class="stat-chip">
+              <span>音箱出口</span>
+              <strong id="speaker-status">检查中</strong>
+            </div>
+            <div class="stat-chip" style="grid-column: 1 / -1">
+              <span>当前目标音箱</span>
+              <strong id="speaker-bound-name">检查中</strong>
+              <div class="device-meta" id="speaker-bound-meta">等待设备信息</div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="config-board">
+        <article class="panel glass">
+          <div class="section-head">
+            <h2>服务端配置</h2>
+            <div class="badge" id="config-status">读取中</div>
+          </div>
+          <div class="admin-grid">
+            <label class="field">
+              <span>当前模型配置</span>
+              <select id="active-model-profile"></select>
+            </label>
+            <label class="field">
+              <span>当前酒馆实例</span>
+              <select id="active-tavern-profile"></select>
+            </label>
+            <label class="field">
+              <span>当前跑团预设</span>
+              <select id="active-rpg-preset"></select>
+            </label>
+            <label class="field">
+              <span>当前音箱配置</span>
+              <select id="active-speaker-profile"></select>
+            </label>
+          </div>
+          <div class="button-row">
+            <button class="btn" type="button" id="save-active-button">保存当前启用项</button>
+            <button class="btn secondary" type="button" id="reload-config-button">重新读取</button>
+            <button class="btn secondary" type="button" id="export-config-button">导出配置</button>
+            <button class="btn secondary" type="button" id="import-config-button">导入配置</button>
+            <button class="btn secondary" type="button" id="logout-button">退出后台</button>
+            <input id="import-config-input" type="file" accept="application/json,.json" hidden>
+          </div>
+          <div class="divider"></div>
+          <div class="admin-grid">
+            <label class="field">
+              <span>后台登录保护</span>
+              <select id="admin-auth-enabled">
+                <option value="true">启用</option>
+                <option value="false">关闭</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>后台用户</span>
+              <input id="admin-username" type="text" placeholder="admin">
+            </label>
+            <label class="field wide">
+              <span>后台密码</span>
+              <input id="admin-password" type="password" placeholder="留空保留已保存密码">
+              <small id="admin-password-meta">仅保护后台，APK /display 不启用登录。</small>
+            </label>
+          </div>
+          <div class="button-row">
+            <button class="btn secondary" type="button" id="save-auth-button">保存后台权限</button>
+          </div>
+        </article>
+
+        <article class="panel glass">
+          <div class="section-head">
+            <h2>模型 / API</h2>
+            <div class="badge" id="model-test-status">未测试</div>
+          </div>
+          <div class="admin-grid">
+            <label class="field">
+              <span>配置</span>
+              <select id="model-profile-select"></select>
+            </label>
+            <label class="field">
+              <span>名称</span>
+              <input id="model-name" type="text">
+            </label>
+            <label class="field wide">
+              <span>API URL</span>
+              <input id="model-base-url" type="url" placeholder="http://localhost:8000/v1">
+            </label>
+            <label class="field wide">
+              <span>Token</span>
+              <input id="model-token" type="password" placeholder="留空保留已保存 token">
+              <small id="model-token-meta">未保存 token</small>
+            </label>
+            <label class="field">
+              <span>模型</span>
+              <input id="model-model" type="text" list="model-list" placeholder="gpt-5.5">
+              <datalist id="model-list"></datalist>
+            </label>
+            <label class="field">
+              <span>Temperature</span>
+              <input id="model-temperature" type="number" min="0" max="2" step="0.1">
+            </label>
+            <label class="field">
+              <span>Max Tokens</span>
+              <input id="model-max-tokens" type="number" min="80" max="8000" step="20">
+            </label>
+            <label class="field">
+              <span>Timeout ms</span>
+              <input id="model-timeout" type="number" min="3000" max="120000" step="1000">
+            </label>
+          </div>
+          <div class="button-row">
+            <button class="btn" type="button" id="save-model-button">保存模型配置</button>
+            <button class="btn secondary" type="button" id="fetch-models-button">刷新模型列表</button>
+            <button class="btn secondary" type="button" id="test-model-button">测试模型</button>
+            <button class="btn secondary" type="button" id="duplicate-model-button">复制一套</button>
+          </div>
+          <div class="hint" id="model-test-output">默认模型为 gpt-5.5，模型列表会从当前 API 拉取。</div>
+        </article>
+
+        <article class="panel glass">
+          <div class="section-head">
+            <h2>AI 酒馆</h2>
+            <div class="badge" id="tavern-test-status">未测试</div>
+          </div>
+          <div class="admin-grid">
+            <label class="field">
+              <span>配置</span>
+              <select id="tavern-profile-select"></select>
+            </label>
+            <label class="field">
+              <span>名称</span>
+              <input id="tavern-name" type="text">
+            </label>
+            <label class="field wide">
+              <span>Base URL</span>
+              <input id="tavern-base-url" type="url" placeholder="http://localhost:8000">
+            </label>
+            <label class="field">
+              <span>Handle</span>
+              <input id="tavern-handle" type="text">
+            </label>
+            <label class="field">
+              <span>Password</span>
+              <input id="tavern-password" type="password" placeholder="留空保留已保存密码">
+              <small id="tavern-password-meta">未保存密码</small>
+            </label>
+            <label class="field">
+              <span>模式</span>
+              <select id="tavern-mode">
+                <option value="auto">auto</option>
+                <option value="mock">mock</option>
+              </select>
+            </label>
+          </div>
+          <div class="button-row">
+            <button class="btn" type="button" id="save-tavern-button">保存酒馆配置</button>
+            <button class="btn secondary" type="button" id="test-tavern-button">测试酒馆</button>
+            <button class="btn secondary" type="button" id="duplicate-tavern-button">复制一套</button>
+          </div>
+        </article>
+
+        <article class="panel glass">
+          <div class="section-head">
+            <h2>小爱 / 显示 / 跑团</h2>
+            <div class="badge" id="speaker-test-status">未测试</div>
+          </div>
+          <div class="admin-grid">
+            <label class="field">
+              <span>音箱配置</span>
+              <select id="speaker-profile-select"></select>
+            </label>
+            <label class="field">
+              <span>音箱名称</span>
+              <input id="speaker-name" type="text">
+            </label>
+            <label class="field">
+              <span>DID</span>
+              <input id="speaker-did" type="text">
+            </label>
+            <label class="field">
+              <span>硬件型号</span>
+              <input id="speaker-hardware" type="text" placeholder="OH2P">
+            </label>
+            <label class="field wide">
+              <span>播报服务 URL</span>
+              <input id="speaker-service-url" type="url" placeholder="http://127.0.0.1:29122">
+            </label>
+            <label class="field wide">
+              <span>投影显示 URL</span>
+              <input id="display-url" type="url" placeholder="http://localhost:29121/display">
+            </label>
+            <label class="field wide">
+              <span>跑团预设</span>
+              <select id="rpg-preset-select"></select>
+            </label>
+            <div class="field wide">
+              <span>预设参考</span>
+              <div class="reference-list" id="rpg-reference-links"></div>
+            </div>
+            <label class="field wide">
+              <span>酒馆角色卡</span>
+              <select id="asset-character-select">
+                <option value="">跟随 AI 酒馆当前角色</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>世界书</span>
+              <select id="asset-world-select">
+                <option value="">不强制指定</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>酒馆预设</span>
+              <select id="asset-preset-select">
+                <option value="">跟随 AI 酒馆当前预设</option>
+              </select>
+            </label>
+            <label class="field wide">
+              <span>系统提示词</span>
+              <textarea id="rpg-system-prompt" rows="4"></textarea>
+            </label>
+            <label class="field wide">
+              <span>开场提示词</span>
+              <textarea id="rpg-opening-prompt" rows="4"></textarea>
+            </label>
+          </div>
+          <div class="button-row">
+            <button class="btn" type="button" id="save-misc-button">保存小爱/显示/预设</button>
+            <button class="btn secondary" type="button" id="test-speaker-button">测试音箱</button>
+            <button class="btn secondary" type="button" id="test-speaker-speak-button">测试播报</button>
+            <button class="btn secondary" type="button" id="sync-tavern-assets-button">同步酒馆资产</button>
+            <button class="btn secondary" type="button" id="activate-rpg-button">启用当前预设</button>
+            <button class="btn secondary" type="button" id="duplicate-rpg-button">复制预设</button>
+          </div>
+          <div class="hint" id="tavern-assets-status">角色卡、世界书、酒馆预设可从当前 AI 酒馆同步；保存后跑团使用这里选择的资产。</div>
+        </article>
+      </section>
+
+      <section class="grid">
+        <article class="panel glass">
+          <div class="section-head">
+            <h2>当前场景</h2>
+            <div class="badge">实时广播</div>
+          </div>
+          <div class="scene">
+            <h2 class="scene-title" id="scene-title">未开始</h2>
+            <div class="scene-copy" id="scene-copy">等待“酒馆，开始跑团”</div>
+            <div class="scene-meta" id="summary-text">系统已待命。</div>
+          </div>
+
+          <div class="composer glass">
+            <form class="composer-form" id="voice-form">
+              <input
+                id="voice-input"
+                type="text"
+                placeholder="输入模拟语音，例如：小爱同学，酒馆，开始跑团"
+                value="小爱同学，酒馆，开始跑团"
+              >
+              <button class="btn" type="submit">发送</button>
+            </form>
+            <div class="button-row">
+              <button class="btn secondary" type="button" data-quick="小爱同学，酒馆，推进剧情">推进剧情</button>
+              <button class="btn secondary" type="button" data-quick="小爱同学，酒馆，扔 d20">扔 d20</button>
+              <button class="btn secondary" type="button" data-quick="小爱同学，酒馆，选第二个">选第二项</button>
+              <button class="btn secondary" type="button" data-quick="小爱同学，酒馆，撤回上一条">撤回</button>
+              <button class="btn secondary" type="button" id="reset-button">重置状态</button>
+            </div>
+            <div class="hint">建议固定前缀为“酒馆”，尽量避开 OH2P 原厂技能的强意图抢占。</div>
+          </div>
+        </article>
+
+        <aside class="panel glass">
+          <div class="section-head">
+            <h2>语音与判定</h2>
+          </div>
+          <div class="stats">
+            <div class="stat-chip">
+              <span>最近识别</span>
+              <strong id="voice-text">等待语音输入</strong>
+            </div>
+            <div class="stat-chip">
+              <span>最近播报</span>
+              <strong id="spoken-text">暂无播报</strong>
+            </div>
+            <div class="stat-chip" style="grid-column: 1 / -1">
+              <span>骰子结果</span>
+              <strong id="dice-text">尚未投掷</strong>
+            </div>
+          </div>
+
+          <div class="section-head" style="margin-top: 22px;">
+            <h2>当前选项</h2>
+          </div>
+          <div class="options" id="options-list"></div>
+        </aside>
+      </section>
+
+      <section class="log-card glass">
+        <div class="section-head">
+          <h2>事件流</h2>
+          <div class="badge">最近 20 条</div>
+        </div>
+        <div class="log-list" id="log-list"></div>
+      </section>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
